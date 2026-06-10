@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наталья Новикова — Портфолио · Senior Branding / Project Manager</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#262626;
+    --ink-soft:#5a5a5a;
+    --ink-faint:#9a948a;
+    --accent:#b89a63;
+    --accent-deep:#9c7f53;
+    --line:#e2ddd3;
+    --rail:#d9d2c4;
+    --chip:#f6f3ec;
+    --ph:#ece7df;
+    --ph-line:#ddd6c8;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;background:#f4f4f4;color:var(--ink);
+    font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;
+    line-height:1.62;font-size:15.5px;-webkit-font-smoothing:antialiased;
+  }
+
+  /* ——— Верхняя навигация по кейсам ——— */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,244,244,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 40px;display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;}
+  .nav .brand{font-weight:700;font-size:14px;letter-spacing:.02em;}
+  .lang-switch{font-size:12.5px;letter-spacing:.06em;color:var(--ink-faint);margin-right:auto;padding-left:18px;}
+  .lang-switch b{color:var(--accent-deep);font-weight:700;}
+  .lang-switch a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;}
+  .lang-switch a:hover{color:var(--accent-deep);border-color:var(--accent);}
+  .nav a{color:var(--ink-soft);text-decoration:none;font-size:12.5px;letter-spacing:.04em;padding:4px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;}
+  .nav a:hover{color:var(--accent-deep);border-color:var(--accent);}
+
+  .page{max-width:var(--maxw);margin:0 auto;padding:56px 40px;}
+
+  /* ——— Титульная ——— */
+  .intro{background:var(--bg);border-radius:16px;padding:56px 48px;margin:0 0 40px;}
+  .intro .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent-deep);font-weight:700;margin:0 0 16px;}
+  .intro h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-0.01em;margin:0 0 14px;}
+  .intro .role{font-size:clamp(17px,2.4vw,22px);color:var(--accent-deep);font-weight:600;margin:0 0 26px;}
+  .intro .sum{color:var(--ink-soft);font-size:16.5px;margin:0 0 28px;}
+  .intro .contacts{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:14px;color:var(--ink);border-top:1px solid var(--line);padding-top:22px;}
+  .intro .contacts b{color:var(--accent-deep);font-weight:600;}
+
+  /* ——— Карточка кейса ——— */
+  .case{background:var(--bg);border-radius:16px;padding:52px 48px;margin:0 0 40px;scroll-margin-top:80px;}
+  .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent-deep);font-weight:700;margin:0 0 16px;}
+  h2.case-title{font-size:clamp(28px,4.2vw,46px);line-height:1.05;font-weight:800;letter-spacing:-0.01em;margin:0 0 34px;max-width:none;}
+
+  /* верх: метаданные слева + обложка справа */
+  .top{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start;margin:0 0 46px;}
+  .facts{display:flex;flex-direction:column;gap:14px;}
+  .facts .block .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-deep);font-weight:700;margin:0 0 3px;}
+  .facts .block .val{font-size:15.5px;color:var(--ink);margin:0;line-height:1.45;}
+  .facts .block .val.soft{color:var(--ink-soft);}
+  .cover{
+    aspect-ratio:16/9;width:100%;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.15),rgba(255,255,255,.15) 12px,rgba(0,0,0,.015) 12px,rgba(0,0,0,.015) 24px),var(--ph);
+    border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .cover img,.cover video{width:100%;height:100%;object-fit:contain;display:block;border-radius:14px;background:#000;}
+  /* ссылки в метаданных */
+  .facts .block .val a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid var(--ph-line);transition:border-color .15s;word-break:break-word;}
+  .facts .block .val a:hover{border-color:var(--accent-deep);}
+  .case a, ul.bullets a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid var(--ph-line);transition:border-color .15s;}
+  .case a:hover, ul.bullets a:hover{border-color:var(--accent-deep);}
+  /* NDA-кейс без обложки: метаданные в 2 колонки на всю ширину */
+  .top.top-nocover{display:block;}
+  .top.top-nocover .facts{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;}
+  .cover .ph-label{text-align:center;padding:12px;}
+  .cover .ph-label b{display:block;font-size:13px;color:var(--accent-deep);letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px;font-weight:700;}
+  .cover .ph-label span{font-size:11.5px;color:var(--ink-faint);letter-spacing:.14em;text-transform:uppercase;}
+
+  /* секции — единая ось кольца на 11px для всех типов */
+  .section{margin:0 0 30px;position:relative;padding-left:40px;}
+  .section-title{display:flex;align-items:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--ink);margin:0 0 13px;position:relative;}
+  .section-title::before{content:"";position:absolute;left:-29px;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border:2.5px solid var(--accent);border-radius:50%;background:var(--bg);box-sizing:border-box;}
+  .section p{margin:0 0 13px;}
+  .divider{border:0;border-top:1px solid var(--line);margin:0 0 30px;}
+
+  /* перечисление: добавляется вертикальная линия на той же оси (11px) */
+  .section.listed::before{content:"";position:absolute;left:11px;top:8px;bottom:4px;width:2.5px;transform:translateX(-50%);background:var(--rail);border-radius:2px;}
+  ul.bullets{list-style:none;margin:8px 0 0;padding:0;}
+  ul.bullets li{position:relative;padding-left:16px;margin:0 0 13px;color:var(--ink-soft);}
+  ul.bullets li:last-child{margin-bottom:0;}
+  ul.bullets li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--accent);border-radius:50%;}
+  ul.bullets li b{color:var(--ink);font-weight:600;}
+  ul.bullets.results li{color:var(--ink);}
+
+  /* награды */
+  .awards-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .award{background:var(--chip);border-left:3px solid var(--accent);padding:10px 14px;border-radius:4px;font-size:13.5px;line-height:1.45;max-width:440px;}
+  .award b{display:block;color:var(--accent-deep);font-size:12.5px;letter-spacing:.04em;margin-bottom:2px;}
+
+  /* вывод */
+  .takeaway{background:var(--chip);border-radius:10px;padding:20px 22px 20px 40px;position:relative;}
+  .takeaway .section-title{margin-bottom:9px;}
+  .takeaway p{color:var(--ink-soft);margin:0;}
+
+  /* галерея */
+  .gallery{margin-top:42px;padding-left:40px;position:relative;}
+  .gallery .section-title{margin-bottom:14px;}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .tile{
+    aspect-ratio:1/1;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.15),rgba(255,255,255,.15) 10px,rgba(0,0,0,.015) 10px,rgba(0,0,0,.015) 20px),var(--ph);
+    border-radius:10px;display:flex;align-items:center;justify-content:center;
+    color:var(--ink-faint);font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:8px;
+    box-shadow:0 6px 22px rgba(0,0,0,.05);
+  }
+
+  .foot{max-width:var(--maxw);margin:0 auto;padding:10px 40px 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;letter-spacing:.04em;color:var(--ink-faint);}
+
+  @media (max-width:760px){
+    .nav-inner,.page,.foot{padding-left:20px;padding-right:20px;}
+    .intro,.case{padding:36px 24px;}
+    h2.case-title{font-size:27px;}
+    .top{display:flex;flex-direction:column;gap:28px;}
+    .facts{order:2;}
+    .cover{order:1;width:100%;min-height:0;aspect-ratio:16/9;}
+    .gal-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media print{
+    .nav{position:static;}
+    body{background:#fff;}
+    .intro,.case{break-inside:avoid;box-shadow:none;}
+    .cover,.tile,.takeaway,.award{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- НАВИГАЦИЯ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <span class="brand">Наталья Новикова</span>
+      <span class="lang-switch"><b>RU</b> · <a href="en.html">EN</a></span>
+      <a href="#gvalt">Gvalt</a>
+      <a href="#mws">MWS</a>
+      <a href="#museum">Музей</a>
+      <a href="#think">Think Agency</a>
+      <a href="#bank">Банк (NDA)</a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <!-- ТИТУЛЬНАЯ -->
+    <section class="intro">
+      <p class="eyebrow">Портфолио · 2026</p>
+      <h1>Наталья Новикова</h1>
+      <p class="role">Senior Branding / Project Manager</p>
+      <p class="sum">Project-менеджер и branding producer с опытом более 7 лет в брендинге, дизайне и маркетинговых коммуникациях. Веду проекты полного цикла: от стратегии, брифинга и расчёта стоимости до координации продакшена и финальной сдачи. Руковожу кросс-функциональными командами до 9–12 человек, работаю на стыке клиента, креатива и производства — в том числе в условиях сжатых сроков и многоуровневых согласований. Среди клиентов — бигтех-холдинги, крупные банки, культурные проекты и растущие бренды. Проекты, которыми я руководила, отмечены отраслевыми наградами: ADCR, Ruward, Tagline, «Основа».</p>
+      <div class="contacts">
+        <span><b>Email</b>  everyeveryday@mail.ru</span>
+        <span><b>Telegram</b>  @openhappiness</span>
+        <span><b>Локация</b>  Санкт-Петербург · удалённо</span>
+        <span><b>Языки</b>  Русский (родной) · English B2</span>
+      </div>
+    </section>
+
+    <!-- ───────── КЕЙС 01 — GVALT ───────── -->
+    <section class="case" id="gvalt">
+      <p class="eyebrow">Кейс 01</p>
+      <h2 class="case-title">Gvalt — ребрендинг растущего fashion-бренда</h2>
+
+      <div class="top">
+        <div class="facts">
+          <div class="block"><p class="label">Роль</p><p class="val">Branding Producer</p><p class="val soft">ONY · 2026</p></div>
+          <div class="block"><p class="label">Клиент</p><p class="val soft">Семейный бренд мужской одежды</p></div>
+          <div class="block"><p class="label">Стейкхолдеры</p><p class="val soft">Основатели (семейная пара)</p></div>
+          <div class="block"><p class="label">Длительность</p><p class="val soft">3–4 месяца</p></div>
+        </div>
+        <div class="cover"><video src="gvalt.mp4" autoplay loop muted playsinline preload="auto"></video></div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Контекст и задача</h3>
+        <p>Gvalt вырос, вышел на маркетплейсы и расширил аудиторию — бренд перешёл в новую стадию, и прежняя айдентика в граффити-эстетике уже не отражала ни качества продукта, ни нового позиционирования. Требовался ребрендинг: собрать цельный, зрелый образ — от стратегии и бренд-платформы до нового визуального языка и системы коммуникации.</p>
+        <p>Проект был комплексным: стратегию делало подразделение Signal, визуал — команда брендинга. Был и жёсткий внешний дедлайн — премьера новой коллекции и айдентики на Russian Fashion Week.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section">
+        <h3 class="section-title">Моя роль</h3>
+        <p>Я выступала единственным продюсером проекта и отвечала за результат целиком, работая напрямую с основателями. Координировала команду из 9–12 человек, объединявшую два подразделения (стратеги Signal, арт-директор, дизайнеры, специалисты по леттерингу), и отвечала за стыковку стратегии и визуала, сроки и коммуникацию с клиентом.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Что я делала и какие решения принимала</h3>
+        <ul class="bullets">
+          <li>Организовала передачу проекта от стратегии к брендингу так, чтобы ничего не потерялось: на всех внутренних чеках по айдентике присутствовал стратег — автор выбранного позиционирования. Так визуальный язык точно ложился на стратегическую платформу.</li>
+          <li>Творческие споры снимала через структуру выбора: команда готовила три концепции айдентики, из которых клиент выбирал одну. Это превращало субъективную дискуссию в управляемое решение в рамках стратегии.</li>
+          <li>Под нестандартную задачу (концепция требовала рукописного логотипа) придумала и провела творческий воркшоп: позвала основателя в офис, и он вместе с арт-директором и дизайнером рисовали логотипы и графику красками. Из удачных набросков команда собрала финальный знак. Это дало сразу две вещи — живой, аутентичный материал и вовлечённость основателя: став соавтором, он легко принял результат.</li>
+          <li>Выстраивала этапы под фиксированный дедлайн Russian Fashion Week так, чтобы бренд успел выйти к показу.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Результаты</h3>
+        <ul class="bullets results">
+          <li>Стратегия, бренд-платформа, визуальный язык (включая систему из 12 рукописных вариантов логотипа), бренд-гайд и система коммуникации — всё к премьере на Russian Fashion Week.</li>
+          <li>Новую визуальную систему внедрили в коммуникацию, цифровые каналы и упаковку.</li>
+          <li>Бренд перешёл из небольшого семейного проекта в зрелый fashion-бренд со своим голосом.</li>
+        
+          <li><b>Ссылки:</b> <a href="https://ony.ru/work/gvalt" target="_blank" rel="noopener">Смотреть на ONY</a> · <a href="https://ratings.sostav.ru/works/3565" target="_blank" rel="noopener">Рейтинг Sostav</a></li></ul>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Награды</h3>
+        <div class="awards-row">
+          <div class="award"><b>Tagline Awards · Серебро</b>Совершенное исполнение / craft — работа со шрифтом и типографикой</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="takeaway">
+        <h3 class="section-title">Чему научил проект</h3>
+        <p>Комплексный проект с двумя командами и эмоционально вовлечённым клиентом из малого бизнеса. Главный вывод: с клиентом, для которого бренд личный, вовлечение работает лучше уговоров. Сделав основателя соавтором ключевого решения, эмоциональную вовлечённость можно превратить из риска в ресурс проекта.</p>
+      </div>
+    </section>
+
+    <!-- ───────── КЕЙС 02 — MWS ───────── -->
+    <section class="case" id="mws">
+      <p class="eyebrow">Кейс 02</p>
+      <h2 class="case-title">MTS Web Services — айдентика для бигтех-холдинга</h2>
+
+      <div class="top">
+        <div class="facts">
+          <div class="block"><p class="label">Роль</p><p class="val">Branding Producer</p><p class="val soft">ONY · 2025</p></div>
+          <div class="block"><p class="label">Клиент</p><p class="val soft">MTS Web Services — бигтех-направление МТС, 100+ IT-сервисов</p></div>
+          <div class="block"><p class="label">Стейкхолдеры</p><p class="val soft">Бренд-команда МТС, продуктовые команды (3–5 согласующих)</p></div>
+          <div class="block"><p class="label">Длительность</p><p class="val soft">Больше 6 месяцев</p></div>
+        </div>
+        <div class="cover"><video src="mws.mp4" autoplay loop muted playsinline preload="auto"></video></div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Контекст и задача</h3>
+        <p>MWS объединил ключевые IT-активы МТС — облачные сервисы, AI-продукты, платформенные решения. До проекта все они жили порознь: единой визуальной системы не было, и масштаб компании за продуктами не читался. Нужно было собрать масштабируемую 3D-айдентику, которая объединит направления под одним брендом, но оставит каждому продукту своё лицо — и всё это для двух очень разных аудиторий: айтишников и топ-менеджмента.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section">
+        <h3 class="section-title">Моя роль</h3>
+        <p>Я выступала единственным продюсером проекта и отвечала за результат целиком: сроки, бюджет, ресурсы, коммуникацию с клиентом и координацию кросс-функциональной команды — арт-директор, дизайнеры, 3D- и моушн-художники.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Что я делала и какие решения принимала</h3>
+        <ul class="bullets">
+          <li>Разложила большой проект на 6 направлений (облако, AI, дата-аналитика, IT-инструменты, бизнес-приложения, кибербезопасность) и собрала тайминг так, чтобы вести их одновременно и не терять темп.</li>
+          <li>Сроки были сжатые, объём большой — поэтому я следила за загрузкой команды в реальном времени и вовремя подключала дополнительных дизайнеров. Это позволило удержать качество там, где иначе пришлось бы жертвовать либо им, либо сроками.</li>
+          <li>Выстроила процесс согласований с 3–5 людьми на стороне клиента. Когда правки противоречили друг другу, выводила команду на встречу, объясняла логику решений и помогала клиенту прийти к общему знаменателю — вместо бесконечных кругов правок.</li>
+          <li>Отдельно организовала подготовку проекта к отраслевым конкурсам в очень сжатые сроки: сборка кейса и продакшен видеопрезентации, вплоть до оригинальной музыки.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Результаты</h3>
+        <ul class="bullets results">
+          <li>Единая визуальная система на 6 направлений, брендбук, более 30 3D-иллюстраций, мерч и выставочный стенд.</li>
+          <li>Стиль представлен на фестивале True Tech Day 2025.</li>
+          <li>Клиент продолжил работать с агентством после проекта.</li>
+        
+          <li><b>Ссылки:</b> <a href="https://ony.ru/work/mws" target="_blank" rel="noopener">Смотреть на ONY</a> · <a href="https://www.sostav.ru/publication/mts-web-services-obedinila-pod-edinym-pozitsionirovaniem-i-vizualnym-stilem-vse-it-napravlenij-kholdinga-80131.html" target="_blank" rel="noopener">Sostav</a></li></ul>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Награды</h3>
+        <div class="awards-row">
+          <div class="award"><b>ADCR Awards 2025 · Бронза</b>Communication Design / Corporate Brand Identity</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="takeaway">
+        <h3 class="section-title">Чему научил проект</h3>
+        <p>Вести несколько направлений строго параллельно и координировать большую команду, не теряя качества. Главный вывод: качество под сжатые сроки держится на том, чтобы вовремя видеть загрузку команды и гибко перекидывать ресурсы.</p>
+      </div>
+    </section>
+
+    <!-- ───────── КЕЙС 03 — МУЗЕЙ ───────── -->
+    <section class="case" id="museum">
+      <p class="eyebrow">Кейс 03</p>
+      <h2 class="case-title">Музей советских игровых автоматов — ребрендинг культурного пространства</h2>
+
+      <div class="top">
+        <div class="facts">
+          <div class="block"><p class="label">Роль</p><p class="val">Branding Producer</p><p class="val soft">ONY · 2025</p></div>
+          <div class="block"><p class="label">Клиент</p><p class="val soft">Музей советских игровых автоматов — интерактивное культурное пространство</p></div>
+          <div class="block"><p class="label">Стейкхолдеры</p><p class="val soft">Основатель, менеджер музея, PR-отдел</p></div>
+          <div class="block"><p class="label">Длительность</p><p class="val soft">Больше 6 месяцев</p></div>
+        </div>
+        <div class="cover"><video src="museum.mp4" autoplay loop muted playsinline preload="auto" style="object-fit:cover"></video></div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Контекст и задача</h3>
+        <p>Музей вырос, и старая визуальная система за ним уже не успевала. Требовался ребрендинг — система, которая работает и в digital, и в офлайне, и передаёт характер музея: инженерный, увлечённый, подталкивающий к любопытству. Сложность была в том, чтобы нащупать точное позиционирование и удержать баланс между «ретро» и современностью — говорить о прошлом на сегодняшнем языке и не свалиться в ностальгию.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section">
+        <h3 class="section-title">Моя роль</h3>
+        <p>Я выступала единственным продюсером проекта и отвечала за результат целиком: стратегию, айдентику, носители и сайт. Координировала кросс-функциональную команду (арт-директор, дизайнеры, стратеги-исследователи, копирайтеры), нашла и вела внешнего подрядчика по веб-разработке, держала коммуникацию со стейкхолдерами музея.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Что я делала и какие решения принимала</h3>
+        <ul class="bullets">
+          <li>Начала с исследования — это стало фундаментом проекта: интервью с командой музея, разбор отзывов и музейных архетипов. На этой базе родилось позиционирование «памятник инженерной смекалке», и оно стало опорой для всех дальнейших решений.</li>
+          <li>Клиент был очень творческий, с долгими циклами обратной связи. Чтобы это не превратилось в бесконечные правки, я держала всю работу строго в рамках согласованного позиционирования и ТЗ — в итоге правок было минимум, а решения принимались с первого показа.</li>
+          <li>Координировала веб-продакшен вместе со вторым менеджером и отвечала за то, чтобы финальный дизайн совпадал с утверждённым ТЗ. Когда внутреннего ресурса не хватило, нашла и вела внешнего подрядчика — так удержали нужное качество.</li>
+          <li>Не бросила клиента после сдачи: команда выезжала на мероприятия музея и помогала презентовать новую айдентику.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Результаты</h3>
+        <ul class="bullets results">
+          <li>Стратегия, айдентика, носители и сайт — единая система для digital и офлайна.</li>
+          <li>С клиентом выстроились партнёрские отношения — на равных, а не «заказчик — исполнитель».</li>
+        
+          <li><b>Ссылки:</b> <a href="https://ony.ru/work/msia" target="_blank" rel="noopener">Смотреть на ONY</a> · <a href="https://www.sostav.ru/publication/ony-razrabotali-novuyu-ajdentiku-80500.html" target="_blank" rel="noopener">Sostav</a></li></ul>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Награды</h3>
+        <div class="awards-row">
+          <div class="award"><b>AWARD (Ruward) · 1 место</b>Дизайн и креатив</div>
+          <div class="award"><b>«Основа» · Серебро</b>Ребрендинг / редизайн айдентики</div>
+          <div class="award"><b>Бронза</b>Ребрендинг</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="takeaway">
+        <h3 class="section-title">Чему научил проект</h3>
+        <p>Образцовый пример сотрудничества, где обе стороны слышат друг друга. Главный вывод: когда менеджер держит проект в рамках чётко согласованного позиционирования, даже самый творческий клиент с долгой обратной связью даёт результат с первого раза. Дисциплина брифа экономит итерации и укрепляет доверие.</p>
+      </div>
+    </section>
+
+    <!-- ───────── КЕЙС 04 — THINK AGENCY ───────── -->
+    <section class="case" id="think">
+      <p class="eyebrow">Кейс 04</p>
+      <h2 class="case-title">Think Agency — репозиционирование и ребрендинг digital-агентства</h2>
+
+      <div class="top">
+        <div class="facts">
+          <div class="block"><p class="label">Роль</p><p class="val">Branding Producer</p><p class="val soft">ONY · 2025–2026</p></div>
+          <div class="block"><p class="label">Клиент</p><p class="val soft">Think Agency (ранее Think Mobile) — digital-агентство</p></div>
+          <div class="block"><p class="label">Стейкхолдеры</p><p class="val soft">Основатель (CEO), бренд-менеджер</p></div>
+          <div class="block"><p class="label">Длительность</p><p class="val soft">5–6 месяцев</p></div>
+        </div>
+        <div class="cover"><video src="think.mp4" autoplay loop muted playsinline preload="auto"></video></div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Контекст и задача</h3>
+        <p>К пятилетию Think Mobile переросло нишу мобильного маркетинга и вышло в смежные направления — веб-перформанс, медийную и контекстную рекламу, спецпроекты. Старое название и бренд за этим уже не успевали. Нужен был не редизайн, а переосмысление: новое позиционирование, новое имя и визуальная система с нуля — раньше у агентства были только логотип, цвет и шрифт. Отдельный нюанс: клиент сам из индустрии — основатель и бренд-менеджер хорошо понимали процесс и оценивали работу на профессиональном уровне, сравнивая с мировыми кейсами.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section">
+        <h3 class="section-title">Моя роль</h3>
+        <p>Я выступала единственным продюсером проекта и отвечала за результат целиком: сроки, ресурсы, коммуникацию с клиентом и координацию большой кросс-функциональной команды — креативный директор, два арт-директора, стратеги, дизайнеры.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Что я делала и какие решения принимала</h3>
+        <ul class="bullets">
+          <li>Сделала ставку на сильную подготовку на старте: чёткий бриф от стратега как единую опору для всей команды. По сути, это решение и задало скорость и качество всего проекта.</li>
+          <li>Заранее снимала риск рассинхрона в сильной creative-команде: завела ритм частых синков с креативным директором, чтобы концепция оставалась единой на всех этапах. В итоге к презентации клиенту команда пришла без внутренних расхождений.</li>
+          <li>С требовательным экспертным клиентом работала через дисциплину процесса, а не через гору итераций. Результат — проект приняли почти с первой презентации, понадобились лишь небольшие правки по цвету.</li>
+          <li>Этап нейминга провела как проверку гипотез: даже при том, что у CEO уже был свой вариант (Think Agency), процесс позволил клиенту убедиться, что это действительно сильное имя на фоне альтернатив.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Результаты</h3>
+        <ul class="bullets results">
+          <li>Новое позиционирование, нейминг и полноценная визуальная система с брендбуком, с нуля.</li>
+          <li>Ребрендинг усилил позицию агентства на рынке, упростил рассказ о ценности услуг и открыл выход в новые направления.</li>
+          <li>Проект опубликован на сайте ONY и показан публично на Sostav (2026).</li>
+        
+          <li><b>Ссылки:</b> <a href="https://ony.ru/work/think_agency" target="_blank" rel="noopener">Смотреть на ONY</a> · <a href="https://www.sostav.ru/blogs/278333/83435" target="_blank" rel="noopener">Sostav</a></li></ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="takeaway">
+        <h3 class="section-title">Чему научил проект</h3>
+        <p>Вести проект с клиентом, который точно знает, чего хочет, и уже держит картинку результата в голове. Главный вывод: с экспертным клиентом выигрывает не количество итераций, а качество подготовки — сильный бриф и синхронная команда позволяют принять работу с первого показа.</p>
+      </div>
+    </section>
+
+    <!-- ───────── КЕЙС 05 — БАНК (NDA) ───────── -->
+    <section class="case" id="bank">
+      <p class="eyebrow">Кейс 05</p>
+      <h2 class="case-title">Рефреш бренд-системы крупного банка <span style="white-space:nowrap;">(NDA)</span></h2>
+
+      <div class="top top-nocover">
+        <div class="facts">
+          <div class="block"><p class="label">Роль</p><p class="val">Branding Producer</p><p class="val soft">ONY · 2025 — настоящее время</p></div>
+          <div class="block"><p class="label">Клиент</p><p class="val soft">Крупный российский банк федерального масштаба (под NDA, до релиза)</p></div>
+          <div class="block"><p class="label">Стейкхолдеры</p><p class="val soft">Корпоративная структура с многоуровневыми согласованиями</p></div>
+          <div class="block"><p class="label">Длительность</p><p class="val soft">Больше года, продолжается</p></div>
+          <div class="block"><p class="label">Тип</p><p class="val soft">Комплексный многоэтапный рефреш бренда</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Контекст и задача</h3>
+        <p>Банк пришёл с задачей обновить бренд-систему — не строить с нуля, а развить существующую: скорректировать позиционирование и собрать на его основе обновлённую айдентику сразу под несколько направлений бизнеса. Это большой объём работы с высокой планкой качества, внутри корпорации с многоуровневыми согласованиями. Главная особенность проекта — он долгий: идёт уже больше года и постоянно прирастает новыми задачами.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section">
+        <h3 class="section-title">Моя роль</h3>
+        <p>Я веду проект как единственный продюсер и отвечаю за результат целиком. Параллельно курирую направление сайта: его ведёт отдельный продюсер, но я держу синхронизацию между командами, отвечаю за арт-дирекшен и работу дизайнеров на этом блоке, а вся коммуникация с клиентом — на мне.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Этапы проекта</h3>
+        <ul class="bullets">
+          <li><b>Погружение и фундамент:</b> глубокое погружение в проект, дизайн-аудит, обновление платформы бренда, архитектура бренда, tone of voice.</li>
+          <li><b>Айдентика:</b> мудборд → разработка шрифта → бренд-идентификаторы, затем параллельно 3D-стиль, фотостиль и 2D-иконки.</li>
+          <li><b>Гайды:</b> по иконкам, по 3D, по фотостилю, broadcast, а также AI-гайд — по генерации 3D, фотостиля и градиентов нейросетями.</li>
+          <li><b>Айдентика направлений:</b> отдельные паки под разные бизнес-направления — 168 3D-объектов, около 80 иконок и порядка 60 фото.</li>
+          <li><b>Брендбук:</b> сборка финального документа.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Что я делала и какие решения принимала</h3>
+        <ul class="bullets">
+          <li>Вела крупную многоэтапную программу: держала параллельные потоки в синхроне и следила, чтобы качество не проседало на больших объёмах.</li>
+          <li>Курировала разработку AI-гайда — направляла команду и процесс так, чтобы правила генерации 3D, фотостиля и градиентов были собраны в единый рабочий инструмент. Это сделало систему масштабируемой: ассеты можно воспроизводить без потери стиля.</li>
+          <li>Развивала проект через апселлы в рамках поддержки бренда: коммуникационная стратегия, помощь с внутренним релизом для команды клиента, мерч и другие задачи.</li>
+          <li>Была для клиента не просто исполнителем, а человеком, который объясняет, как устроена бренд-система: консультировала по гайдам, показывала, как применять, помогала и с теорией, и с практикой.</li>
+          <li>Когда на смежных направлениях возникали сложности — например, на сайте, где менеджер не справлялся, — выходила на встречи с клиентом сама, снимала возражения и выправляла ситуацию. В итоге стала полноценным куратором этого направления вместе с новым менеджером по сайту.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Результаты</h3>
+        <ul class="bullets results">
+          <li>Больше года непрерывной работы с одним крупным клиентом, проект продолжается.</li>
+          <li>Комплексная обновлённая бренд-система: фирменный шрифт, 3D- и фотостиль, иконографика, broadcast, набор гайдов, AI-гайд, айдентика бизнес-направлений и брендбук.</li>
+          <li>Большой объём ассетов с единым качеством. Сейчас в работе допы: ещё 121 3D-объект под разные направления и пак на 291 иконку.</li>
+          <li>Отношения переросли в долгосрочные: клиент стабильно возвращается с новыми задачами, сотрудничество постоянно расширяется.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="takeaway">
+        <h3 class="section-title">Чему научил проект</h3>
+        <p>Работать со сложным клиентом вдолгую — когда ты не просто выполняешь задачи, а становишься для клиента навигатором по его же бренд-системе. Главный вывод: на больших долгих проектах ценность продюсера не в том, чтобы реагировать на запросы, а в том, чтобы объяснять, направлять и лично снимать напряжение там, где буксуют смежные команды. Именно это превращает разовый заказ в сотрудничество длиной в год, которое продолжает расти.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <span>Наталья Новикова · Senior Branding / Project Manager</span>
+    <span>everyeveryday@mail.ru · @openhappiness</span>
+  </footer>
+</body>
+</html>

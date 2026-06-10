@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natalia Novikova — Portfolio · Senior Branding / Project Manager</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#262626;
+    --ink-soft:#5a5a5a;
+    --ink-faint:#9a948a;
+    --accent:#b89a63;
+    --accent-deep:#9c7f53;
+    --line:#e2ddd3;
+    --rail:#d9d2c4;
+    --chip:#f6f3ec;
+    --ph:#ece7df;
+    --ph-line:#ddd6c8;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;background:#f4f4f4;color:var(--ink);
+    font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;
+    line-height:1.62;font-size:15.5px;-webkit-font-smoothing:antialiased;
+  }
+
+  /* ——— Верхняя навигация по кейсам ——— */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,244,244,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 40px;display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;}
+  .nav .brand{font-weight:700;font-size:14px;letter-spacing:.02em;}
+  .lang-switch{font-size:12.5px;letter-spacing:.06em;color:var(--ink-faint);margin-right:auto;padding-left:18px;}
+  .lang-switch b{color:var(--accent-deep);font-weight:700;}
+  .lang-switch a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;}
+  .lang-switch a:hover{color:var(--accent-deep);border-color:var(--accent);}
+  .nav a{color:var(--ink-soft);text-decoration:none;font-size:12.5px;letter-spacing:.04em;padding:4px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;}
+  .nav a:hover{color:var(--accent-deep);border-color:var(--accent);}
+
+  .page{max-width:var(--maxw);margin:0 auto;padding:56px 40px;}
+
+  /* ——— Титульная ——— */
+  .intro{background:var(--bg);border-radius:16px;padding:56px 48px;margin:0 0 40px;}
+  .intro .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent-deep);font-weight:700;margin:0 0 16px;}
+  .intro h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-0.01em;margin:0 0 14px;}
+  .intro .role{font-size:clamp(17px,2.4vw,22px);color:var(--accent-deep);font-weight:600;margin:0 0 26px;}
+  .intro .sum{color:var(--ink-soft);font-size:16.5px;margin:0 0 28px;}
+  .intro .contacts{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:14px;color:var(--ink);border-top:1px solid var(--line);padding-top:22px;}
+  .intro .contacts b{color:var(--accent-deep);font-weight:600;}
+
+  /* ——— Карточка кейса ——— */
+  .case{background:var(--bg);border-radius:16px;padding:52px 48px;margin:0 0 40px;scroll-margin-top:80px;}
+  .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent-deep);font-weight:700;margin:0 0 16px;}
+  h2.case-title{font-size:clamp(28px,4.2vw,46px);line-height:1.05;font-weight:800;letter-spacing:-0.01em;margin:0 0 34px;max-width:none;}
+
+  /* верх: метаданные слева + обложка справа */
+  .top{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start;margin:0 0 46px;}
+  .facts{display:flex;flex-direction:column;gap:14px;}
+  .facts .block .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-deep);font-weight:700;margin:0 0 3px;}
+  .facts .block .val{font-size:15.5px;color:var(--ink);margin:0;line-height:1.45;}
+  .facts .block .val.soft{color:var(--ink-soft);}
+  .cover{
+    aspect-ratio:16/9;width:100%;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.15),rgba(255,255,255,.15) 12px,rgba(0,0,0,.015) 12px,rgba(0,0,0,.015) 24px),var(--ph);
+    border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .cover img,.cover video{width:100%;height:100%;object-fit:contain;display:block;border-radius:14px;background:#000;}
+  /* ссылки в метаданных */
+  .facts .block .val a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid var(--ph-line);transition:border-color .15s;word-break:break-word;}
+  .facts .block .val a:hover{border-color:var(--accent-deep);}
+  .case a, ul.bullets a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid var(--ph-line);transition:border-color .15s;}
+  .case a:hover, ul.bullets a:hover{border-color:var(--accent-deep);}
+  /* NDA-кейс без обложки: метаданные в 2 колонки на всю ширину */
+  .top.top-nocover{display:block;}
+  .top.top-nocover .facts{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;}
+  .cover .ph-label{text-align:center;padding:12px;}
+  .cover .ph-label b{display:block;font-size:13px;color:var(--accent-deep);letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px;font-weight:700;}
+  .cover .ph-label span{font-size:11.5px;color:var(--ink-faint);letter-spacing:.14em;text-transform:uppercase;}
+
+  /* секции — единая ось кольца на 11px для всех типов */
+  .section{margin:0 0 30px;position:relative;padding-left:40px;}
+  .section-title{display:flex;align-items:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--ink);margin:0 0 13px;position:relative;}
+  .section-title::before{content:"";position:absolute;left:-29px;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border:2.5px solid var(--accent);border-radius:50%;background:var(--bg);box-sizing:border-box;}
+  .section p{margin:0 0 13px;}
+  .divider{border:0;border-top:1px solid var(--line);margin:0 0 30px;}
+
+  /* перечисление: добавляется вертикальная линия на той же оси (11px) */
+  .section.listed::before{content:"";position:absolute;left:11px;top:8px;bottom:4px;width:2.5px;transform:translateX(-50%);background:var(--rail);border-radius:2px;}
+  ul.bullets{list-style:none;margin:8px 0 0;padding:0;}
+  ul.bullets li{position:relative;padding-left:16px;margin:0 0 13px;color:var(--ink-soft);}
+  ul.bullets li:last-child{margin-bottom:0;}
+  ul.bullets li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--accent);border-radius:50%;}
+  ul.bullets li b{color:var(--ink);font-weight:600;}
+  ul.bullets.results li{color:var(--ink);}
+
+  /* награды */
+  .awards-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .award{background:var(--chip);border-left:3px solid var(--accent);padding:10px 14px;border-radius:4px;font-size:13.5px;line-height:1.45;max-width:440px;}
+  .award b{display:block;color:var(--accent-deep);font-size:12.5px;letter-spacing:.04em;margin-bottom:2px;}
+
+  /* вывод */
+  .takeaway{background:var(--chip);border-radius:10px;padding:20px 22px 20px 40px;position:relative;}
+  .takeaway .section-title{margin-bottom:9px;}
+  .takeaway p{color:var(--ink-soft);margin:0;}
+
+  /* галерея */
+  .gallery{margin-top:42px;padding-left:40px;position:relative;}
+  .gallery .section-title{margin-bottom:14px;}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .tile{
+    aspect-ratio:1/1;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.15),rgba(255,255,255,.15) 10px,rgba(0,0,0,.015) 10px,rgba(0,0,0,.015) 20px),var(--ph);
+    border-radius:10px;display:flex;align-items:center;justify-content:center;
+    color:var(--ink-faint);font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:8px;
+    box-shadow:0 6px 22px rgba(0,0,0,.05);
+  }
+
+  .foot{max-width:var(--maxw);margin:0 auto;padding:10px 40px 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;letter-spacing:.04em;color:var(--ink-faint);}
+
+  @media (max-width:760px){
+    .nav-inner,.page,.foot{padding-left:20px;padding-right:20px;}
+    .intro,.case{padding:36px 24px;}
+    h2.case-title{font-size:27px;}
+    .top{display:flex;flex-direction:column;gap:28px;}
+    .facts{order:2;}
+    .cover{order:1;width:100%;min-height:0;aspect-ratio:16/9;}
+    .gal-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media print{
+    .nav{position:static;}
+    body{background:#fff;}
+    .intro,.case{break-inside:avoid;box-shadow:none;}
+    .cover,.tile,.takeaway,.award{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- НАВИГАЦИЯ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <span class="brand">Natalia Novikova</span>
+      <span class="lang-switch"><a href="index.html">RU</a> · <b>EN</b></span>
+      <a href="#gvalt">Gvalt</a>
+      <a href="#mws">MWS</a>
+      <a href="#museum">Museum</a>
+      <a href="#think">Think Agency</a>
+      <a href="#bank">Bank (NDA)</a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <!-- ТИТУЛЬНАЯ -->
+    <section class="intro">
+      <p class="eyebrow">Portfolio · 2026</p>
+      <h1>Natalia Novikova</h1>
+      <p class="role">Senior Branding / Project Manager</p>
+      <p class="sum">Project manager and branding producer with 7+ years in branding, design, and marketing communications. I run full-cycle projects: from strategy, briefing, and cost estimation to production coordination and final delivery. I lead cross-functional teams of up to 9–12 people, working at the intersection of client, creative, and production — including under tight deadlines and multi-level approvals. My clients have ranged from big-tech holdings and major banks to cultural projects and growing brands. Projects I have led have earned industry awards: ADCR, Ruward, Tagline, and Osnova.</p>
+      <div class="contacts">
+        <span><b>Email</b>  everyeveryday@mail.ru</span>
+        <span><b>Telegram</b>  @openhappiness</span>
+        <span><b>Location</b>  Saint Petersburg · open to remote</span>
+        <span><b>Languages</b>  Russian (native) · English B2</span>
+      </div>
+    </section>
+
+    <!-- ───────── КЕЙС 01 — GVALT ───────── -->
+    <section class="case" id="gvalt">
+      <p class="eyebrow">Case 01</p>
+      <h2 class="case-title">Gvalt — Rebranding a Growing Fashion Label</h2>
+
+      <div class="top">
+        <div class="facts">
+          <div class="block"><p class="label">Role</p><p class="val">Branding Producer</p><p class="val soft">ONY · 2026</p></div>
+          <div class="block"><p class="label">Client</p><p class="val soft">Family-run menswear brand</p></div>
+          <div class="block"><p class="label">Stakeholders</p><p class="val soft">Founders (a family couple)</p></div>
+          <div class="block"><p class="label">Duration</p><p class="val soft">3–4 months</p></div>
+        </div>
+        <div class="cover"><video src="gvalt.mp4" autoplay loop muted playsinline preload="auto"></video></div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Context &amp; Challenge</h3>
+        <p>Gvalt was growing, entering marketplaces, and expanding its audience — the brand had moved into a new stage, and its old graffiti-style identity no longer reflected the product quality or the new positioning. A rebrand was needed: to build a cohesive, mature image — from strategy and brand platform to a new visual language and communication system.</p>
+        <p>It was a complex project: strategy was handled by the Signal unit, the visuals by the branding team. There was also a hard external deadline — the premiere of the new collection and identity at Russian Fashion Week.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section">
+        <h3 class="section-title">My Role</h3>
+        <p>I was the sole producer on the project and owned the result end to end, working directly with the founders. I coordinated a team of 9–12 people across two units (Signal strategists, art director, designers, lettering specialists) and owned the alignment of strategy and visuals, the timeline, and client communication.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">What I Did &amp; the Decisions I Made</h3>
+        <ul class="bullets">
+          <li>Set up the handover from strategy to branding so nothing got lost: the strategist who authored the chosen positioning attended every internal identity review. That way the visual language mapped precisely onto the strategic platform.</li>
+          <li>I defused creative disputes through a structure of choice: the team prepared three identity concepts for the client to choose from. That turned subjective debate into a managed decision within the strategy.</li>
+          <li>For a non-standard task (the concept called for a handwritten logo), I devised and ran a creative workshop: I invited the founder into the office, and together with the art director and designer he painted logos and graphics by hand. From the best sketches, the team assembled the final mark. This gave us two things at once — living, authentic material and the founder’s buy-in: as a co-author, he accepted the result easily.</li>
+          <li>I structured the stages around the fixed Russian Fashion Week deadline so the brand was ready in time for the show.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Results</h3>
+        <ul class="bullets results">
+          <li>Strategy, brand platform, visual language (including a system of 12 handwritten logo variations), brand guide, and communication system — all ready for the Russian Fashion Week premiere.</li>
+          <li>The new visual system was rolled out across communication, digital channels, and packaging.</li>
+          <li>The brand moved from a small family project into a mature fashion label with its own voice.</li>
+        
+          <li><b>Links:</b> <a href="https://ony.ru/work/gvalt" target="_blank" rel="noopener">View on ONY</a> · <a href="https://ratings.sostav.ru/works/3565" target="_blank" rel="noopener">Sostav Rating</a></li></ul>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Awards</h3>
+        <div class="awards-row">
+          <div class="award"><b>Tagline Awards · Silver</b>Craftsmanship — typography &amp; lettering</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="takeaway">
+        <h3 class="section-title">What the Project Taught Me</h3>
+        <p>A complex project with two teams and an emotionally invested small-business client. The key takeaway: with a client for whom the brand is personal, involvement works better than persuasion. By making the founder a co-author of a key decision, you can turn emotional investment from a risk into a project asset.</p>
+      </div>
+    </section>
+
+    <!-- ───────── КЕЙС 02 — MWS ───────── -->
+    <section class="case" id="mws">
+      <p class="eyebrow">Case 02</p>
+      <h2 class="case-title">MTS Web Services — Brand Identity for a Big-Tech Holding</h2>
+
+      <div class="top">
+        <div class="facts">
+          <div class="block"><p class="label">Role</p><p class="val">Branding Producer</p><p class="val soft">ONY · 2025</p></div>
+          <div class="block"><p class="label">Client</p><p class="val soft">MTS Web Services — the big-tech division of MTS, 100+ IT services</p></div>
+          <div class="block"><p class="label">Stakeholders</p><p class="val soft">MTS brand team, product teams (3–5 approvers)</p></div>
+          <div class="block"><p class="label">Duration</p><p class="val soft">6+ months</p></div>
+        </div>
+        <div class="cover"><video src="mws.mp4" autoplay loop muted playsinline preload="auto"></video></div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Context &amp; Challenge</h3>
+        <p>MWS brought together MTS’s key IT assets — cloud services, AI products, platform solutions. Before the project they all existed separately: there was no unified visual system, and the company’s scale didn’t come through. The task was to build a scalable 3D identity that would unite the directions under one brand while letting each product keep its own face — all for two very different audiences: IT specialists and top management.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section">
+        <h3 class="section-title">My Role</h3>
+        <p>I was the sole producer on the project and owned the result end to end: timelines, budget, resources, client communication, and coordination of a cross-functional team — art director, designers, 3D and motion artists.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">What I Did &amp; the Decisions I Made</h3>
+        <ul class="bullets">
+          <li>Broke a large project into 6 directions (cloud, AI, data analytics, IT tools, business apps, cybersecurity) and built the timeline so they could run at once without losing pace.</li>
+          <li>The deadlines were tight and the volume large, so I tracked the team’s workload in real time and brought in extra designers at the right moments. That kept quality intact where otherwise either quality or the deadline would have given.</li>
+          <li>Set up the approval process with 3–5 people on the client side. When feedback conflicted, I brought the team into a meeting, explained the logic behind decisions, and helped the client reach common ground — instead of endless revision loops.</li>
+          <li>Separately organized the project’s awards submissions on a very tight schedule: case assembly and video-presentation production, down to original music.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Results</h3>
+        <ul class="bullets results">
+          <li>A unified visual system across 6 directions, a brand book, 30+ 3D illustrations, merchandise, and an exhibition stand.</li>
+          <li>Featured at the True Tech Day 2025 festival.</li>
+          <li>The client continued working with the agency after the project.</li>
+        
+          <li><b>Links:</b> <a href="https://ony.ru/work/mws" target="_blank" rel="noopener">View on ONY</a> · <a href="https://www.sostav.ru/publication/mts-web-services-obedinila-pod-edinym-pozitsionirovaniem-i-vizualnym-stilem-vse-it-napravlenij-kholdinga-80131.html" target="_blank" rel="noopener">Sostav</a></li></ul>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Awards</h3>
+        <div class="awards-row">
+          <div class="award"><b>ADCR Awards 2025 · Bronze</b>Communication Design / Corporate Brand Identity</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="takeaway">
+        <h3 class="section-title">What the Project Taught Me</h3>
+        <p>To run several directions strictly in parallel and coordinate a large team without losing quality. The key takeaway: quality under tight deadlines comes from seeing the team’s workload early and moving resources flexibly.</p>
+      </div>
+    </section>
+
+    <!-- ───────── КЕЙС 03 — МУЗЕЙ ───────── -->
+    <section class="case" id="museum">
+      <p class="eyebrow">Case 03</p>
+      <h2 class="case-title">Museum of Soviet Arcade Machines — Rebranding a Cultural Space</h2>
+
+      <div class="top">
+        <div class="facts">
+          <div class="block"><p class="label">Role</p><p class="val">Branding Producer</p><p class="val soft">ONY · 2025</p></div>
+          <div class="block"><p class="label">Client</p><p class="val soft">Museum of Soviet Arcade Machines — an interactive cultural space</p></div>
+          <div class="block"><p class="label">Stakeholders</p><p class="val soft">Founder, museum manager, PR team</p></div>
+          <div class="block"><p class="label">Duration</p><p class="val soft">6+ months</p></div>
+        </div>
+        <div class="cover"><video src="museum.mp4" autoplay loop muted playsinline preload="auto" style="object-fit:cover"></video></div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Context &amp; Challenge</h3>
+        <p>The museum had grown, and its old visual system could no longer keep up. A rebrand was needed — a system that works both in digital and offline and conveys the museum’s character: engineering-minded, passionate, inviting curiosity. The challenge was to pinpoint the exact positioning and hold the balance between “retro” and the contemporary — to speak about the past in today’s language without slipping into nostalgia.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section">
+        <h3 class="section-title">My Role</h3>
+        <p>I was the sole producer on the project and owned the result end to end: strategy, identity, physical assets, and the website. I coordinated a cross-functional team (art director, designers, strategist-researchers, copywriters), sourced and managed an external web-development contractor, and handled communication with the museum’s stakeholders.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">What I Did &amp; the Decisions I Made</h3>
+        <ul class="bullets">
+          <li>I started with research — it became the foundation of the project: interviews with the museum team, a review of feedback and museum archetypes. Out of that came the positioning, “a monument to engineering ingenuity,” which anchored every decision that followed.</li>
+          <li>The client was highly creative, with long feedback cycles. To keep that from turning into endless revisions, I held all the work strictly within the agreed positioning and brief — so revisions were minimal and work was approved on the first showing.</li>
+          <li>I coordinated web production together with a second manager and owned the match between the final design and the approved brief. When internal resources fell short, I sourced and managed an external contractor — that’s how we kept the quality we needed.</li>
+          <li>I didn’t drop the client after delivery: the team attended the museum’s events and helped present the new identity.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Results</h3>
+        <ul class="bullets results">
+          <li>Strategy, identity, physical assets, and a website — a unified system for digital and offline.</li>
+          <li>The relationship with the client grew into a partnership — as equals, not “client and vendor.”</li>
+        
+          <li><b>Links:</b> <a href="https://ony.ru/work/msia" target="_blank" rel="noopener">View on ONY</a> · <a href="https://www.sostav.ru/publication/ony-razrabotali-novuyu-ajdentiku-80500.html" target="_blank" rel="noopener">Sostav</a></li></ul>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Awards</h3>
+        <div class="awards-row">
+          <div class="award"><b>AWARD (Ruward) · 1st place</b>Design &amp; Creative</div>
+          <div class="award"><b>Osnova · Silver</b>Rebranding / Identity Redesign</div>
+          <div class="award"><b>Bronze</b>Rebranding</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="takeaway">
+        <h3 class="section-title">What the Project Taught Me</h3>
+        <p>A model example of collaboration where both sides truly listen. The key takeaway: when a manager keeps a project within clearly agreed positioning, even the most creative client with slow feedback delivers a first-time-right result. Brief discipline saves iterations and builds trust.</p>
+      </div>
+    </section>
+
+    <!-- ───────── КЕЙС 04 — THINK AGENCY ───────── -->
+    <section class="case" id="think">
+      <p class="eyebrow">Case 04</p>
+      <h2 class="case-title">Think Agency — Repositioning &amp; Rebranding a Digital Agency</h2>
+
+      <div class="top">
+        <div class="facts">
+          <div class="block"><p class="label">Role</p><p class="val">Branding Producer</p><p class="val soft">ONY · 2025–2026</p></div>
+          <div class="block"><p class="label">Client</p><p class="val soft">Think Agency (formerly Think Mobile) — digital agency</p></div>
+          <div class="block"><p class="label">Stakeholders</p><p class="val soft">Founder (CEO), brand manager</p></div>
+          <div class="block"><p class="label">Duration</p><p class="val soft">5–6 months</p></div>
+        </div>
+        <div class="cover"><video src="think.mp4" autoplay loop muted playsinline preload="auto"></video></div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Context &amp; Challenge</h3>
+        <p>By its fifth anniversary, Think Mobile had outgrown the mobile-marketing niche and moved into adjacent areas — web performance, display and contextual advertising, special projects. The old name and brand could no longer keep up. This called not for a redesign but for a rethink: new positioning, a new name, and a visual system from scratch — the agency previously had only a logo, color, and typeface. A particular nuance: the client came from the industry itself — the founder and brand manager understood the process well and judged the work at a professional level, benchmarking against global cases.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section">
+        <h3 class="section-title">My Role</h3>
+        <p>I was the sole producer on the project and owned the result end to end: timelines, resources, client communication, and coordination of a large cross-functional team — creative director, two art directors, strategists, designers.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">What I Did &amp; the Decisions I Made</h3>
+        <ul class="bullets">
+          <li>I bet on strong preparation at the start: a precise brief from the strategist as a single anchor for the whole team. That decision essentially set the pace and quality for the entire project.</li>
+          <li>I headed off the risk of misalignment in a strong creative team early: I set a rhythm of frequent syncs with the creative director so the concept stayed unified across all stages. As a result, the team reached the client presentation with no internal divergence.</li>
+          <li>With a demanding expert client, I worked through process discipline rather than a pile of iterations. The result — the project was approved almost on the first presentation, needing only minor color tweaks.</li>
+          <li>I ran the naming stage as hypothesis testing: even though the CEO already had his own option (Think Agency), the process let the client confirm it really was a strong name against the alternatives.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Results</h3>
+        <ul class="bullets results">
+          <li>New positioning, naming, and a full visual system with a brand book, from scratch.</li>
+          <li>The rebrand strengthened the agency’s market position, made it easier to explain the value of its services, and opened access to new directions.</li>
+          <li>Published on the ONY website and featured publicly on Sostav (2026).</li>
+        
+          <li><b>Links:</b> <a href="https://ony.ru/work/think_agency" target="_blank" rel="noopener">View on ONY</a> · <a href="https://www.sostav.ru/blogs/278333/83435" target="_blank" rel="noopener">Sostav</a></li></ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="takeaway">
+        <h3 class="section-title">What the Project Taught Me</h3>
+        <p>To lead a project with a client who knows exactly what they want and already holds an image of the result. The key takeaway: with an expert client, what wins is not the number of iterations but the quality of preparation — a strong brief and a synced team get the work approved on the first showing.</p>
+      </div>
+    </section>
+
+    <!-- ───────── КЕЙС 05 — БАНК (NDA) ───────── -->
+    <section class="case" id="bank">
+      <p class="eyebrow">Case 05</p>
+      <h2 class="case-title">Brand-System Refresh for a Major Bank <span style="white-space:nowrap;">(NDA)</span></h2>
+
+      <div class="top top-nocover">
+        <div class="facts">
+          <div class="block"><p class="label">Role</p><p class="val">Branding Producer</p><p class="val soft">ONY · 2025 — present</p></div>
+          <div class="block"><p class="label">Client</p><p class="val soft">A major federal-scale Russian bank (under NDA, pre-release)</p></div>
+          <div class="block"><p class="label">Stakeholders</p><p class="val soft">Corporate structure with multi-level approvals</p></div>
+          <div class="block"><p class="label">Duration</p><p class="val soft">Over a year, ongoing</p></div>
+          <div class="block"><p class="label">Type</p><p class="val soft">Complex multi-phase brand refresh</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Context &amp; Challenge</h3>
+        <p>The bank came in to refresh its brand system — not to build from scratch, but to evolve what existed: adjust the positioning and build an updated identity on top of it, across several business directions at once. It’s a large body of work with a high quality bar, inside a corporation with multi-level approvals. The defining trait of the project is its length: it has been running for over a year and keeps growing with new tasks.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section">
+        <h3 class="section-title">My Role</h3>
+        <p>I lead the project as the sole producer and own the result end to end. In parallel, I oversee the website workstream: a separate producer runs it, but I keep the teams in sync, own art direction and the designers’ work on that block, and handle all client communication.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Project Phases</h3>
+        <ul class="bullets">
+          <li><b>Discovery &amp; foundation:</b> deep project immersion, design audit, brand-platform update, brand architecture, tone of voice.</li>
+          <li><b>Identity:</b> moodboard → typeface development → brand identifiers, then 3D style, photo style, and 2D icons in parallel.</li>
+          <li><b>Guidelines:</b> icons, 3D, photo style, broadcast, plus an AI guide for generating 3D, photo style, and gradients with neural networks.</li>
+          <li><b>Direction identities:</b> separate packs for different business directions — 168 3D objects, around 80 icons, and about 60 photos.</li>
+          <li><b>Brand book:</b> assembling the final document.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">What I Did &amp; the Decisions I Made</h3>
+        <ul class="bullets">
+          <li>Ran a large multi-phase program: kept parallel streams in sync and made sure quality held up across high volumes.</li>
+          <li>Led the development of the AI guide — steering the team and process so the rules for generating 3D, photo style, and gradients came together into a single working tool. This made the system scalable: assets can be reproduced without losing the style.</li>
+          <li>Grew the project through upsells within brand maintenance: communication strategy, support for the internal release to the client’s team, merchandise, and other tasks.</li>
+          <li>I was more than an executor for the client — the person who explains how the brand system works: advising on the guidelines, showing how to apply them, helping with both theory and practice.</li>
+          <li>When adjacent workstreams ran into trouble — the website, for instance, where the manager was struggling — I stepped into client meetings myself, resolved objections, and turned things around. I became the full curator of that workstream alongside a new website manager.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section listed">
+        <h3 class="section-title">Results</h3>
+        <ul class="bullets results">
+          <li>Over a year of continuous work with a single major client, ongoing.</li>
+          <li>A comprehensive refreshed brand system: a proprietary typeface, 3D and photo styles, iconography, broadcast, a set of guidelines, an AI guide, business-direction identities, and a brand book.</li>
+          <li>A large volume of assets at consistent quality. Currently in progress as add-ons: another 121 3D objects for different directions and a pack of 291 icons.</li>
+          <li>The relationship has grown into a long-term one: the client keeps coming back with new work, and the engagement keeps expanding.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="takeaway">
+        <h3 class="section-title">What the Project Taught Me</h3>
+        <p>To work with a complex client over the long haul — where you’re not just delivering tasks but becoming the client’s navigator through their own brand system. The key takeaway: on large, long projects, a producer’s value isn’t in reacting to requests but in explaining, guiding, and personally defusing tension where adjacent teams stall. That’s what turns a one-off order into a year-long engagement that keeps growing.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <span>Natalia Novikova · Senior Branding / Project Manager</span>
+    <span>everyeveryday@mail.ru · @openhappiness</span>
+  </footer>
+</body>
+</html>
